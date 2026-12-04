@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <experiment xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-            xsi:noNamespaceSchemaLocation="https://files.labbench.io/xsd/7.0/experiment.xsd">
-<experimental-setup-variants default="JOYSTICK">
+            xsi:noNamespaceSchemaLocation="https://files.labbench.io/xsd/6.1/experiment.xsd">
+<experimental-setup-variants default="LIO">
     <experimental-setup name="Joystick" id="JOYSTICK">
         <devices>
             <joystick id="joystick">
@@ -23,12 +23,15 @@
                         experimental-setup-id="sstSetup"
                         background-colour="rgb(0,0,0)" />
                 </configurations>                
-            </display>         
+            </display>      
+
+            <sound id="sound" />
         </devices>
         <device-mapping>
             <device-assignment device-id="joystick" instrument-name="Button" />
             <device-assignment device-id="display.image" instrument-name="ImageDisplay"/>
             <device-assignment device-id="joystick" instrument-name="TriggerGenerator" />
+            <device-assignment device-id="sound" instrument-name="SoundPlayer" />
         </device-mapping>        
     </experimental-setup>    
     <experimental-setup name="LabBench I/O" id="LIO">
@@ -61,12 +64,15 @@
                         experimental-setup-id="sstSetup"
                         background-colour="rgb(0,0,0)" />
                 </configurations>                
-            </display>         
+            </display>     
+            
+            <sound id="sound" />
         </devices>
         <device-mapping>
             <device-assignment device-id="lio.pad" instrument-name="Button" />
             <device-assignment device-id="display.image" instrument-name="ImageDisplay"/>
             <device-assignment device-id="lio" instrument-name="TriggerGenerator" />
+            <device-assignment device-id="sound" instrument-name="SoundPlayer" />
         </device-mapping>        
     </experimental-setup>
    </experimental-setup-variants>                    
@@ -103,20 +109,21 @@
                             default="Assets.StopSignalImages.Instructions" />
                     </properties>
 
-                    <stimulation-scripts initialise="CognitiveTask.Initialize(100, 150)"
+                    <stimulation-scripts initialize="CognitiveTask.Initialize(100, 150)"
                                         stimulate="CognitiveTask.Stimulate()"
                                         stimulus-description="Image"
                                         stimulus-unit="N/A">
                         <instrument name="ImageDisplay" interface="image-display"/>
                         <instrument name="Button" interface="button"/>
                         <instrument name="TriggerGenerator" interface="trigger-generator" />
+                        <instrument name="SoundPlayer" interface="sound-player" />
                     </stimulation-scripts>
 
                     <stimulation-pattern time-base="seconds">
                         <sequence Tperiod="StopSignalPeriod" iterations="NumberOfStimuli * StopSignalTrainingStopSignals" />                        
                     </stimulation-pattern>
 
-                    <stimuli order="block-randomised">
+                    <stimuli order="block-random">
                         <stimulus name="GO" count="3" />
                         <stimulus name="STOP" count="1"/>
                     </stimuli>
@@ -138,20 +145,21 @@
                         <dependency id="StopSignalTaskTraining" />                        
                     </dependencies>
 
-                    <stimulation-scripts initialise="CognitiveTask.Initialize(50, StopSignalTaskTraining.Annotations.sstLastStopSignalDelay)"
+                    <stimulation-scripts initialize="CognitiveTask.Initialize(50, StopSignalTaskTraining.Annotations.sstLastStopSignalDelay)"
                                          stimulate="CognitiveTask.Stimulate()"
                                          stimulus-description="Image"
                                          stimulus-unit="N/A">
                         <instrument name="ImageDisplay" interface="image-display"/>
                         <instrument name="Button" interface="button"/>
                         <instrument name="TriggerGenerator" interface="trigger-generator" />
+                        <instrument name="SoundPlayer" interface="sound-player" />
                     </stimulation-scripts>
 
                     <stimulation-pattern time-base="seconds">
                         <sequence Tperiod="StopSignalPeriod" iterations="NumberOfStimuli * StopSignalNumberOfStopSignals" />
                     </stimulation-pattern>
 
-                    <stimuli order="block-randomised">
+                    <stimuli order="block-random">
                         <stimulus name="GO" count="3" />                        
                         <stimulus name="STOP" count="1"/>
                     </stimuli>
