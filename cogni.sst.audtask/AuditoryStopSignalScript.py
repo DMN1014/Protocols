@@ -1,6 +1,6 @@
 ﻿import random
-import winsound
-import threading
+#import winsound
+#import threading
 
 class TriggerRecording:
     def __init__(self, tc):
@@ -51,7 +51,7 @@ class StopSignalTask:
         self.feedbackTime = tc.StopSignalFeedbackTime
         self.responseTimeout = tc.StopSignalResponseTimeout
         self.feedbackDelay = tc.StopSignalFeedbackDelay
-        self.Fiducials = tc.ExperimentalSetup != "JOYSTICK"
+        self.Fiducials = tc.ExperimentalSetup != "LIO"
                    
         self.goSignals = [] # 0: left, 1: right
         self.answer = []
@@ -89,19 +89,21 @@ class StopSignalTask:
         return self.algorithm.delay
         
     def Stop(self):
+
+        #Generér lyd her        
         if self.signal == 0:
             self.display.Display(self.images.StopLeft)
         else:
             self.display.Display(self.images.StopRight)  
 
-        threading.Thread(target=self.StopSound, daemon=True).start()  
+        #threading.Thread(target=self.StopSound, daemon=True).start()  
 
         return self.responseTimeout - self.algorithm.delay
 
-    def StopSound(self):
-        frequency = 1000
-        duration = 1000
-        winsound.Beep(frequency, duration)
+    #def StopSound(self):
+        #frequency = 1000
+        #duration = 1000
+        #winsound.Beep(frequency, duration)
             
     def Feedback(self):
         if self.response.GetLatched() != "none":
@@ -150,7 +152,7 @@ class GoSignalTask:
         self.feedbackDelay = tc.StopSignalFeedbackDelay
         
         self.result = tc.Current
-        self.Fiducials = tc.ExperimentalSetup != "JOYSTICK"
+        self.Fiducials = tc.ExperimentalSetup != "LIO"
             
         self.Log.Information("Go Signal Task Created")
         
@@ -158,7 +160,7 @@ class GoSignalTask:
         self.result.Annotations.SetIntegers("gtSignals", self.goSignals)
         self.result.Annotations.SetBools("gtAnswer", self.answer)
         self.result.Annotations.SetNumbers("gtTime", self.time)
-    
+
     def Go(self):
         self.response.Reset()        
         self.signal = random.randint(0,1)

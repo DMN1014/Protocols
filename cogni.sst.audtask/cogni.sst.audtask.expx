@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <experiment xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:noNamespaceSchemaLocation="https://files.labbench.io/xsd/6.0/experiment.xsd">
-   <experimental-setup-variants default="JOYSTICK">
+   <experimental-setup-variants default="LIO">
     <experimental-setup name="Joystick" id="JOYSTICK">
         <devices>
             <joystick id="joystick">
@@ -37,7 +37,7 @@
                 <response-devices>
                     <response-pad id="pad" 
                         type="button-4-cross" 
-                        timing-source="response-port02">
+                        timing-source="response-port01">
                         <map experimental-setup-id="sstSetup">
                             <button-assignment code="5" button="left" label="Left" />
                             <button-assignment code="6" button="right" label="Right" />
