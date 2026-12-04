@@ -198,15 +198,15 @@ class TaskFeedback:
 
     def GoFeedback(self, answer, time):
         if answer:
-            self.display.Display(self.images.Correct)
+            self.display.Display(self.images.Correct, True)
         else:
-            self.display.Display(self.images.Wrong)
+            self.display.Display(self.images.Wrong, True)
 
     def StopFeedback(self, answer):
         if answer:
-            self.display.Display(self.images.Correct)
+            self.display.Display(self.images.Correct, True)
         else:
-            self.display.Display(self.images.Wrong)
+            self.display.Display(self.images.Wrong, True)
 
 class CognitiveTask:
     def __init__(self, tc):
