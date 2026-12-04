@@ -38,6 +38,8 @@ class StopSignalTask:
         self.Log = tc.Log
         self.feedback = feedback
         self.display = tc.Instruments.ImageDisplay
+        self.sound = tc.Instruments.SoundPlayer
+        self.waveformTlk = tc.Waveforms
         
         self.triggerGenerator = tc.Instruments.TriggerGenerator
         self.triggerTlk = tc.Triggers
@@ -87,10 +89,12 @@ class StopSignalTask:
         return self.algorithm.delay
         
     def Stop(self):
-        if self.signal == 0:
-            self.display.Display(self.images.StopLeft)
-        else:
-            self.display.Display(self.images.StopRight)    
+        stopTone = self.waveformTlk.Sin(1, 500, 0, int(0.25*44100), 44100).SetChannel(3)
+        self.sound.Play(stopTone)
+        #if self.signal == 0:
+        #    self.display.Display(self.images.StopLeft)
+        #else:
+        #    self.display.Display(self.images.StopRight)    
 
         return self.responseTimeout - self.algorithm.delay
             

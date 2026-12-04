@@ -80,7 +80,9 @@
         <variables>
             <!-- Defines for the Stop-Signal Task -->
             <variable name="StopSignalTrainingStopSignals" value="2 if 'TEST' in Participant else 5"/> 
-            <variable name="StopSignalNumberOfStopSignals" value="5 if 'TEST' in Participant else 30"/> 
+            <variable name="NumberOfBlocks" value="4" />
+            <variable name="StopSignalNumberOfStopSignalsPerBlock" value="1 if 'TEST' in Participant else 8"/> 
+
             <variable name="StopSignalLowDelayLimit" value="50"/>
             <variable name="StopSignalHighDelayLimit" value="750"/>
             <variable name="StopSignalFixationDelay"  value="500"/>
@@ -156,7 +158,13 @@
                     </stimulation-scripts>
 
                     <stimulation-pattern time-base="seconds">
-                        <sequence Tperiod="StopSignalPeriod" iterations="NumberOfStimuli * StopSignalNumberOfStopSignals" />
+                        <sequence iterations="NumberOfBlocks">
+                            <sequence iterations="1" Tperiod="1" stimulate="false" pause="false" />
+                            <sequence Tperiod="StopSignalPeriod" iterations="NumberOfStimuli * StopSignalNumberOfStopSignalsPerBlock" />
+
+                            <sequence iterations="1" Tperiod="1" stimulate="false" pause="false" />
+                            <sequence iterations="1" pause="true" stimulate="false" />
+                        </sequence>
                     </stimulation-pattern>
 
                     <stimuli order="block-random">
