@@ -37,7 +37,7 @@
                 <response-devices>
                     <response-pad id="pad" 
                         type="button-4-cross" 
-                        timing-source="response-port01">
+                        timing-source="response-port02">
                         <map experimental-setup-id="sstSetup">
                             <button-assignment code="5" button="left" label="Left" />
                             <button-assignment code="6" button="right" label="Right" />
