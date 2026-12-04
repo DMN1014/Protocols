@@ -111,13 +111,17 @@
                 name="Stop Signal Task"
                 labbench-version="6.0"
                 category="Cognitive Task"/>      
+            <protocol id="cogni.sst.audioTask"
+                name="Auditory Stop Signal Task"
+                labbench-version="6.0"
+                category="Cognitive Task"/>      
             <protocol id="cogni.sst.game"
                 name="Stop Signal Game"
                 labbench-version="6.0"
                 category="Template Protocol;Cognitive Task"/>
             <!-- This is where the new protocol name is going to be listed-->
              <protocol id="cogni.sst.audtask" 
-                name="Auditory Stop Signal Task" 
+                name="Auditory Stop Signal Task (Old)" 
                 labbench-version="6.0" 
                 category="Cognitive Task"/>              
         </category>
