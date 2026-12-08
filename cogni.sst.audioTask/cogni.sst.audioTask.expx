@@ -100,25 +100,24 @@
         <templates>
             <procedure-templates>
                 <questionnaire id="SSTsetupManualTemplate" 
-                control="operator" 
-                experimental-setup-id="image">
+                    control="operator" 
+                    experimental-setup-id="image">
                     <procedure-events>
                         <instrument name="ImageDisplay" interface="image-display" />
                     </procedure-events>
                     
                     <properties>
-                        <instructions 
-                        default="var: ImageAsset"
-                        override-results="true"/>
-                        <participant-instructions experimental-setup-id="image"
-                        default="var: ImageAsset" />
+                        <instructions default="var: ImageAsset" override-results="true"/>
+                        <participant-instructions experimental-setup-id="image" default="var: ImageAsset" />
                     </properties>
+                    <templates>
+                        <boolean id="CONFIRMATION" true-label="Yes" false-label="No"/>
+                    </templates>
                     <content>
-                        <boolean id="var: QuestionID" 
-                        title="var: QuestionTitle"
-                        instuction="var: QuestionInstruction" 
-                        true-label="Yes"
-                        false-label="No"/>
+                        <boolean-constructor id="CONFIRM" 
+                            title="var: QuestionTitle"
+                            instruction="var: QuestionInstruction"
+                            template="CONFIRMATION"/>
                     </content>
                 </questionnaire>
 
