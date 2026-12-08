@@ -99,6 +99,29 @@
         </variables>
         <templates>
             <procedure-templates>
+                <questionnaire id="SSTsetupManualTemplate" 
+                control="operator" 
+                experimental-setup-id="image">
+                    <procedure-events>
+                        <instrument name="ImageDisplay" interface="image-display" />
+                    </procedure-events>
+                    
+                    <properties>
+                        <instructions 
+                        default="var: ImageAsset"
+                        override-results="true"/>
+                        <participant-instructions experimental-setup-id="image"
+                        default="var: ImageAsset" />
+                    </properties>
+                    <content>
+                        <boolean id="var: QuestionID" 
+                        title="var: QuestionTitle"
+                        instuction="var: QuestionInstruction" 
+                        true-label="Yes"
+                        false-label="No"/>
+                    </content>
+                </questionnaire>
+
                 <stimulation-sequence id="StopSignalTaskTraining"
                     experimental-setup-id="sstSetup"
                     response-collection="none"
