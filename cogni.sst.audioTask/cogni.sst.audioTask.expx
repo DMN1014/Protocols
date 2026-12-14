@@ -170,7 +170,7 @@
                         <dependency id="StopSignalTaskTraining" />                        
                     </dependencies>
 
-                    <stimulation-scripts initialize="CognitiveTask.Initialize(50, 250, True)"
+                    <stimulation-scripts initialize="CognitiveTask.Initialize(50, StopSignalTaskTraining.Annotations.sstLastStopSignalDelay)"
                                          stimulate="CognitiveTask.Stimulate()"
                                          stimulus-description="Image"
                                          stimulus-unit="N/A">
