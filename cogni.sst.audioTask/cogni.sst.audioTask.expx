@@ -169,7 +169,7 @@
                         <dependency id="StopSignalTaskTraining" />                        
                     </dependencies>
 
-                    <stimulation-scripts initialize="CognitiveTask.Initialize(50, StopSignalTaskTraining.Annotations.sstLastStopSignalDelay)"
+                    <stimulation-scripts initialize="CognitiveTask.Initialize(50, 250, True)"
                                          stimulate="CognitiveTask.Stimulate()"
                                          stimulus-description="Image"
                                          stimulus-unit="N/A">
@@ -197,13 +197,73 @@
             </procedure-templates>
         </templates>
         <procedures>
+            <stimulation-sequence-constructor id="EEGcapprep" 
+            name="EEG prep" 
+            template="SSTsetupManualTemplate">
+                <variables>
+                    <string name="ImageAsset" value="PlaceEEGCap" />
+                    <string name="QuestionTitle" value="Place the EEG Cap" />
+                    <string name="QuestionInstruction" value="Have you placed the EEG cap on the participant's head?" />
+                </variables>
+            </stimulation-sequence-constructor>
+
+            <stimulation-sequence-constructor id="CzPlacement" 
+            name="Cz Location" 
+            template="SSTsetupManualTemplate">
+                <variables>
+                    <string name="ImageAsset" value="FindCz" />
+                    <string name="QuestionTitle" value="Measure Correct Placement of Cz Electrode" />
+                    <string name="QuestionInstruction" value="Measure nasion to inion, and ear to ear, to locate Cz electrode placement. Have the participant verify using their index finger. Is the placement correct?" />
+                </variables>
+            </stimulation-sequence-constructor>
+
+            <stimulation-sequence-constructor id="EEGsoftware" 
+            name="Open EEG Software" 
+            template="SSTsetupManualTemplate">
+                <variables>
+                    <string name="ImageAsset" value="OpenNIC2" />
+                    <string name="QuestionTitle" value="Prepare EEG Software" />
+                    <string name="QuestionInstruction" value="Is the EEG cap connected to the NIC2 software?" />
+                </variables>
+            </stimulation-sequence-constructor>
+
+            <stimulation-sequence-constructor id="PrepEEGElectrodes" 
+            name="Prepare EEG Electrodes" 
+            template="SSTsetupManualTemplate">
+                <variables>
+                    <string name="ImageAsset" value="GelInElectrodes" />
+                    <string name="QuestionTitle" value="Electrode Impedance." />
+                    <string name="QuestionInstruction" value="Are channel 1-7 green? Do not start the recording yet." />
+                </variables>
+            </stimulation-sequence-constructor> 
+
             <stimulation-sequence-constructor id="StopSignalTaskTraining" 
                 name="Stop Signal Task (Training Task)"
                 template="StopSignalTaskTraining" />
 
+            <stimulation-sequence-constructor id="StartEEG" 
+            name="Start EEG Recording" 
+            template="SSTsetupManualTemplate">
+                <variables>
+                    <string name="ImageAsset" value="StartEEG" />
+                    <string name="QuestionTitle" value="Start EEG Recording" />
+                    <string name="QuestionInstruction" value="Label the recording using the subject ID, and start the recording." />
+                </variables>
+            </stimulation-sequence-constructor>
+
             <stimulation-sequence-constructor id="StopSignalTask" 
                 name="Stop Signal Task"
                 template="StopSignalTask"/>
+            
+            <stimulation-sequence-constructor id="StopEEG" 
+                name="Stop EEG Recording" 
+                template="SSTsetupManualTemplate">
+                    <variables>
+                        <string name="ImageAsset" value="StopEEG" />
+                        <string name="QuestionTitle" value="Stop EEG Recording" />
+                        <string name="QuestionInstruction" value="Stop the EEG recording. The experiment has finished and you can take the EEG cap off." />
+                    </variables>
+            </stimulation-sequence-constructor>
         </procedures>
         <assets>
             <file-asset file="StopSignalImages.zip">
@@ -217,6 +277,16 @@
                     <alias replace="Slide7" with="Instructions" />
                     <alias replace="Slide8" with="Clear" />
                     <alias replace="Slide9" with="FixationCross" />
+                </aliases>
+            </file-asset>
+            <file-asset file="SSTsetupQuestionnaireImages">
+                <aliases>
+                    <alias replace="Slide1" with="PlaceEEGCap" />
+                    <alias replace="Slide2" with="FindCz" />
+                    <alias replace="Slide3" with="OpenNIC2" />
+                    <alias replace="Slide4" with="GelInElectrodes" />
+                    <alias replace="Slide5" with="StartEEG" />
+                    <alias replace="Slide6" with="StopEEG" />
                 </aliases>
             </file-asset>
             <file-asset file="StopSignalScript.py" />
