@@ -256,6 +256,15 @@ class CognitiveTask:
 def CreateTask(tc):
     return CognitiveTask(tc)
 
+def SSTManualSetup(tc):
+    tc.Instruments.ImageDisplay.Display(tc.Assets.SSTsetupQuestionnaireImages.PlaceEEGCap, True)
+    tc.Instruments.ImageDisplay.Display(tc.Assets.SSTsetupQuestionnaireImages.FindCz, True)
+    tc.Instruments.ImageDisplay.Display(tc.Assets.SSTsetupQuestionnaireImages.OpenNIC2, True)
+    tc.Instruments.ImageDisplay.Display(tc.Assets.SSTsetupQuestionnaireImages.GelInElectrodes, True)
+    tc.Instruments.ImageDisplay.Display(tc.Assets.SSTsetupQuestionnaireImages.StartEEG, True)
+    tc.Instruments.ImageDisplay.Display(tc.Assets.SSTsetupQuestionnaireImages.StopEEG, True)
+    return True
+
 def CalculateRT(tc):
     gtTime = tc.StopSignalTask.Annotations.gtTime
     gtAnswer = tc.StopSignalTask.Annotations.gtAnswer

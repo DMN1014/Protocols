@@ -104,6 +104,7 @@
                     experimental-setup-id="image">
                     <procedure-events>
                         <instrument name="ImageDisplay" interface="image-display" />
+                        start="func: StopSignalScript.SSTManualSetup(tc)"
                     </procedure-events>
                     
                     <properties>
@@ -197,7 +198,7 @@
             </procedure-templates>
         </templates>
         <procedures>
-            <stimulation-sequence-constructor id="EEGcapprep" 
+            <questionnaire-constructor id="EEGcapprep" 
             name="EEG prep" 
             template="SSTsetupManualTemplate">
                 <variables>
@@ -205,9 +206,9 @@
                     <string name="QuestionTitle" value="Place the EEG Cap" />
                     <string name="QuestionInstruction" value="Have you placed the EEG cap on the participant's head?" />
                 </variables>
-            </stimulation-sequence-constructor>
+            </questionnaire-constructor>
 
-            <stimulation-sequence-constructor id="CzPlacement" 
+            <questionnaire-constructor id="CzPlacement" 
             name="Cz Location" 
             template="SSTsetupManualTemplate">
                 <variables>
@@ -215,9 +216,9 @@
                     <string name="QuestionTitle" value="Measure Correct Placement of Cz Electrode" />
                     <string name="QuestionInstruction" value="Measure nasion to inion, and ear to ear, to locate Cz electrode placement. Have the participant verify using their index finger. Is the placement correct?" />
                 </variables>
-            </stimulation-sequence-constructor>
+            </questionnaire-constructor>
 
-            <stimulation-sequence-constructor id="EEGsoftware" 
+            <questionnaire-constructor id="EEGsoftware" 
             name="Open EEG Software" 
             template="SSTsetupManualTemplate">
                 <variables>
@@ -225,9 +226,9 @@
                     <string name="QuestionTitle" value="Prepare EEG Software" />
                     <string name="QuestionInstruction" value="Is the EEG cap connected to the NIC2 software?" />
                 </variables>
-            </stimulation-sequence-constructor>
+            </questionnaire-constructor>
 
-            <stimulation-sequence-constructor id="PrepEEGElectrodes" 
+            <questionnaire-constructor id="PrepEEGElectrodes" 
             name="Prepare EEG Electrodes" 
             template="SSTsetupManualTemplate">
                 <variables>
@@ -235,13 +236,13 @@
                     <string name="QuestionTitle" value="Electrode Impedance." />
                     <string name="QuestionInstruction" value="Are channel 1-7 green? Do not start the recording yet." />
                 </variables>
-            </stimulation-sequence-constructor> 
+            </questionnaire-constructor> 
 
             <stimulation-sequence-constructor id="StopSignalTaskTraining" 
                 name="Stop Signal Task (Training Task)"
                 template="StopSignalTaskTraining" />
 
-            <stimulation-sequence-constructor id="StartEEG" 
+            <questionnaire-constructor id="StartEEG" 
             name="Start EEG Recording" 
             template="SSTsetupManualTemplate">
                 <variables>
@@ -249,13 +250,13 @@
                     <string name="QuestionTitle" value="Start EEG Recording" />
                     <string name="QuestionInstruction" value="Label the recording using the subject ID, and start the recording." />
                 </variables>
-            </stimulation-sequence-constructor>
+            </questionnaire-constructor>
 
             <stimulation-sequence-constructor id="StopSignalTask" 
                 name="Stop Signal Task"
                 template="StopSignalTask"/>
             
-            <stimulation-sequence-constructor id="StopEEG" 
+            <questionnaire-constructor id="StopEEG" 
                 name="Stop EEG Recording" 
                 template="SSTsetupManualTemplate">
                     <variables>
@@ -263,7 +264,7 @@
                         <string name="QuestionTitle" value="Stop EEG Recording" />
                         <string name="QuestionInstruction" value="Stop the EEG recording. The experiment has finished and you can take the EEG cap off." />
                     </variables>
-            </stimulation-sequence-constructor>
+            </questionnaire-constructor>
         </procedures>
         <assets>
             <file-asset file="StopSignalImages.zip">
@@ -279,7 +280,7 @@
                     <alias replace="Slide9" with="FixationCross" />
                 </aliases>
             </file-asset>
-            <file-asset file="SSTsetupQuestionnaireImages">
+            <file-asset file="SSTsetupQuestionnaireImages.zip">
                 <aliases>
                     <alias replace="Slide1" with="PlaceEEGCap" />
                     <alias replace="Slide2" with="FindCz" />
@@ -294,7 +295,7 @@
     </protocol>
     <post-actions>
         <export-to-csv name="Export to CSV"
-            location="C:\LabBenchData\cogni.sst.task"
+            location="C:\LabBenchData\cogni.sst.audiotask"
             header="true"
             separator=";"
             filename="dynamic: '{subject}.csv'.format(subject = Subject)">
