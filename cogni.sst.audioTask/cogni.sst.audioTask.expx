@@ -104,7 +104,7 @@
                     experimental-setup-id="image">
                     <procedure-events>
                         <instrument name="ImageDisplay" interface="image-display" />
-                        start="func: StopSignalScript.SSTManualSetup(tc)"
+                        <!--start="func: StopSignalScript.SSTManualSetup(tc)" -->
                     </procedure-events>
                     
                     <properties>
